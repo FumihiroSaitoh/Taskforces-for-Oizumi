@@ -71,7 +71,11 @@ steps, an automatic save step, and per-document task tracking):
 3. **Step 3 (save and send)**: without asking, always save the letter as a
    `.txt` file named `診療情報提供書_患者ID_日付(YYYYMMDD).txt` (date = latest
    date in the CSV) and send it to the user, in addition to showing the body
-   in chat. Showing the body alone is not enough.
+   in chat. Showing the body alone is not enough. Send with `SendUserFile`
+   using `display: "attach"` and confirm it was delivered; if the user reports
+   the file is not visible, re-send with an ASCII-named copy
+   (`referral_letter_<ID>_<date>.txt`) and repost the full body in chat. Keep
+   the files in the scratchpad, never in the repository.
 
 **Auto-invocation**: the skill's `description` includes trigger phrases
 (「紹介状を書いて」「サマリー作成」「退院サマリー」 etc.) and the EMR CSV format
