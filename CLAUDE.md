@@ -52,7 +52,8 @@ codebase-answerable questions, rather than guessing.
 ### `referral-letter` (診療情報提供書作成)
 Generates a Japanese medical referral letter (紹介状 / 診療情報提供書) from CSV
 data exported from an electronic medical record (電子カルテ). This is the most
-structurally detailed skill — it enforces a strict two-step workflow:
+structurally detailed skill — it enforces a strict workflow (two document
+steps, an automatic save step, and per-document task tracking):
 
 1. **Step 1 (analysis + confirmation)**: parse the CSV's column structure,
    list all diagnoses found, and explicitly ask the user (a) which diagnosis
@@ -67,6 +68,23 @@ structurally detailed skill — it enforces a strict two-step workflow:
    explicit list of forbidden content (no treatment suggestions to the
    receiving specialist, no follow-up instructions, no prognosis
    predictions). Missing data must be marked `〔データなし〕`, never inferred.
+3. **Step 3 (save and send)**: without asking, always save the letter as a
+   `.txt` file named `診療情報提供書_患者ID_日付(YYYYMMDD).txt` (date = latest
+   date in the CSV) and send it to the user, in addition to showing the body
+   in chat. Showing the body alone is not enough.
+
+**Per-document task tracking**: each patient/document is one task
+(`患者ID {ID}：診療情報提供書（…）`), created when the CSV is received and moved
+`pending` (waiting for Step 1 answers) → `in_progress` (drafting / revising) →
+`completed` (`.txt` sent). On completion, record `completed_at` and
+`valid_until` (completion date + 7 days) in the task metadata. Within the
+7-day validity the task can be reopened for changes and corrections (record
+the version, e.g. 改訂1; re-sending resets the 7 days). After expiry, treat a
+correction request as a new task and ask for the original CSV or the previous
+`.txt`. Task state is only kept within a session — do not rely on it across
+sessions. Tasks may contain the patient ID but never names, addresses or
+contact details, and patient data/letters must not be committed to this
+repository.
 
 When editing this skill, preserve these hard constraints — they encode
 professional/medical-communication norms (a referring physician does not
