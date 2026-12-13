@@ -75,7 +75,10 @@ steps, an automatic save step, and per-document task tracking):
    using `display: "attach"` and confirm it was delivered; if the user reports
    the file is not visible, re-send with an ASCII-named copy
    (`referral_letter_<ID>_<date>.txt`) and repost the full body in chat. Keep
-   the files in the scratchpad, never in the repository.
+   the files in the scratchpad, never in the repository. Make the content easy
+   to copy: show the whole body in one fenced code block in chat (one-click
+   copy, no markdown decoration mixed in), and keep the `.txt` plain UTF-8
+   with no markdown symbols (section headings in 【】).
 
 **Auto-invocation**: the skill's `description` includes trigger phrases
 (「紹介状を書いて」「サマリー作成」「退院サマリー」 etc.) and the EMR CSV format
