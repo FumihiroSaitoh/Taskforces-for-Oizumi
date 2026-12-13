@@ -73,6 +73,12 @@ steps, an automatic save step, and per-document task tracking):
    date in the CSV) and send it to the user, in addition to showing the body
    in chat. Showing the body alone is not enough.
 
+**Auto-invocation**: the skill's `description` includes trigger phrases
+(「紹介状を書いて」「サマリー作成」「退院サマリー」 etc.) and the EMR CSV format
+(8 columns: 患者ID, 記録ID, 記載日, S, O, A, P, 連番), so pasting a CSV with
+「サマリー作成」 starts the workflow without typing `/referral-letter`. Matching
+is done by Claude, not guaranteed; `/referral-letter` always works.
+
 **Per-document task tracking**: each patient/document is one task
 (`患者ID {ID}：診療情報提供書（…）`), created when the CSV is received and moved
 `pending` (waiting for Step 1 answers) → `in_progress` (drafting / revising) →
